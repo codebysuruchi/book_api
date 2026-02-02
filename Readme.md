@@ -54,14 +54,14 @@ git clone <repository-url>
 cd book_api
 ```
 
-Step 2: Install Dependencies 
+### Step 2: Install Dependencies 
 ```bash
 npm i express
 npm i mongoose 
 npm i dotenv
 ```
 
-Step 3: Create .env File
+### Step 3: Create .env File
 Create a .env file in the root directory and add:
 ```bash
 PORT=3000
@@ -69,26 +69,26 @@ MONGO_URI=mongodb://127.0.0.1:27017/books_api
 ```
 
 
-Step 4: Start the Server
+### Step 4: Start the Server
 ```npm run dev```
 Server will start at:
 ```http://localhost:3000```
 
-✅ Step 5: Verify MongoDB Collection
+#### Step 5: Verify MongoDB Collection
 Open MongoDB Compass or your MongoDB shell and check whether a new books collection has been created successfully in the database after running the application.
 
-🌱 Step 6: Insert Dummy Data (Optional)
+### Step 6: Insert Dummy Data (Optional)
 If you want to populate the database with sample book data using the seed file, run the following command:
 ``` node src/seed/seedbooks.js ```
 This script will insert predefined dummy book records into the books collection for testing and development purposes.
 
 
-🔗 API Endpoints
+## 🔗 API Endpoints
 ➕ Create a Book
 Method: POST
 ```URL:http://localhost:3000/books```
 
-📥 Request Body
+- 📥 Request Body
 All fields are required.
 ```bash
 {
@@ -98,7 +98,7 @@ All fields are required.
 }
 ```
 
-✅ Success Response (201 Created)
+- ✅ Success Response (201 Created)
 ```bash
 {
   "message": "Book created successfully",
@@ -112,8 +112,8 @@ All fields are required.
 ```
 
 
-🚨 Validation Errors
-❌ Missing Required Fields
+**🚨 Validation Errors**
+: Missing Required Fields
 If name, author, or description is missing:
 ```bash
 {
@@ -121,10 +121,10 @@ If name, author, or description is missing:
 }
 ```
 
-❌ Description Length Exceeded (2000+ Characters)-
+**Description Length Exceeded (2000+ Characters)**:
 If the description exceeds 2000 characters, the API will reject the request.
 
-Example Request (Invalid)
+- Example Request (Invalid)
 ```bash
 {
   "name": "Deep Work",
@@ -133,7 +133,7 @@ Example Request (Invalid)
 }
 ```
 
-❌ Error Response (400 Bad Request)
+- ❌ Error Response (400 Bad Request)
 ```bash
 {
   "message": "Description must not exceed 2000 characters"
@@ -141,11 +141,11 @@ Example Request (Invalid)
 ```
 
 
-📌 Reason:
+**📌 Reason:**
 To maintain performance, readability, and database optimization, the description field has a maximum limit of 2000 characters.
 
 
-📖 Get All Books
+**📖 Get All Books**
 Method: ```GET```
 ```URL:http://localhost:3000/books```
 
@@ -164,7 +164,7 @@ Method: ```GET```
 }
 ```
 
-🚨 Global Error Handling
+## **🚨 Global Error Handling**
 All unexpected errors are handled using a global error handler
 API returns consistent JSON error responses
 Server-side errors return:
@@ -175,7 +175,7 @@ Server-side errors return:
 ```
 
 
-🧪 Testing Tool
+## 🧪 Testing Tool
 You can test all APIs using:
 ```Postman```
 
